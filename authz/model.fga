@@ -1,0 +1,18 @@
+model
+  schema 1.1
+
+type user
+
+type group
+  relations
+    define member: [user]
+
+type region
+  relations
+    define head: [user]
+    define viewer: [user, group#member] or head
+
+type document
+  relations
+    define owner: [user]
+    define reader: [user, group#member] or owner

@@ -1,0 +1,11 @@
+ticket_id,region,product,priority,status,csat,created,resolved_hours,escalated
+T1,south,cards,P2,closed,4,2026-10-03,18,0
+T2,south,loans,P1,closed,2,2026-10-05,52,1
+T3,north,cards,P3,closed,5,2026-10-07,6,0
+T4,north,upi,P1,open,,2026-11-20,,1
+T5,west,loans,P2,closed,3,2026-11-02,30,0
+T6,south,upi,P1,closed,1,2026-11-10,70,1
+T7,west,cards,P3,closed,5,2026-11-12,4,0
+T8,north,loans,P2,closed,4,2026-11-15,20,0
+T9,south,cards,P2,open,,2026-11-25,,0
+T10,west,upi,P1,closed,2,2026-11-26,48,1

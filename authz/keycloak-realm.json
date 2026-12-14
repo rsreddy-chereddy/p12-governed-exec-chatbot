@@ -1,0 +1,14 @@
+{
+  "realm": "bank",
+  "enabled": true,
+  "clients": [{
+    "clientId": "exec-bot", "publicClient": true, "directAccessGrantsEnabled": true,
+    "protocolMappers": [{"name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+                         "config": {"included.client.audience": "exec-bot", "access.token.claim": "true"}}]
+  }],
+  "users": [
+    {"username": "ceo", "enabled": true, "credentials": [{"type": "password", "value": "ceo-dev"}]},
+    {"username": "coo", "enabled": true, "credentials": [{"type": "password", "value": "coo-dev"}]},
+    {"username": "head_south", "enabled": true, "credentials": [{"type": "password", "value": "south-dev"}]}
+  ]
+}

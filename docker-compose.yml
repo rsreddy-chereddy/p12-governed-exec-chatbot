@@ -1,0 +1,35 @@
+# docker compose -f projects/p12-governed-exec-chatbot/docker-compose.yml up --build   (repo root)
+# then: bash projects/p12-governed-exec-chatbot/authz/fga_setup.sh  -> prints FGA_STORE_ID / FGA_MODEL_ID
+services:
+  openfga:
+    image: openfga/openfga:latest
+    command: run
+    ports: ["8082:8080"]
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment: {KC_BOOTSTRAP_ADMIN_USERNAME: admin, KC_BOOTSTRAP_ADMIN_PASSWORD: admin}
+    volumes: ["./authz/keycloak-realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    ports: ["8081:8080"]
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: --config /app/config.yaml --port 4000
+    env_file: .env
+    volumes: ["./authz/litellm-config.yaml:/app/config.yaml:ro"]
+  exec-bot:
+    build: {context: ../.., dockerfile: projects/p12-governed-exec-chatbot/Dockerfile}
+    env_file: .env
+    environment:
+      LLM_PROVIDER: litellm
+      LLM_MODEL: exec-bot-llm
+      GATEWAY_BASE_URL: http://litellm:4000
+      GATEWAY_API_KEY: ${LITELLM_MASTER_KEY:-sk-litellm-dev}
+      FGA_API_URL: http://openfga:8080
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: bank
+      AUDIT_LOG_PATH: /data/audit.log.jsonl
+    volumes: ["botdata:/data"]
+    ports: ["8080:8080"]
+    depends_on: [openfga, keycloak, litellm]
+volumes:
+  botdata: {}

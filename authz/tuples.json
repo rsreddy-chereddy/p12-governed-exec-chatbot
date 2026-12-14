@@ -1,0 +1,11 @@
+[
+  {"user": "user:ceo", "relation": "member", "object": "group:exec_committee"},
+  {"user": "user:coo", "relation": "member", "object": "group:exec_committee"},
+  {"user": "group:exec_committee#member", "relation": "viewer", "object": "region:south"},
+  {"user": "group:exec_committee#member", "relation": "viewer", "object": "region:north"},
+  {"user": "group:exec_committee#member", "relation": "viewer", "object": "region:west"},
+  {"user": "user:head_south", "relation": "head", "object": "region:south"},
+  {"user": "group:exec_committee#member", "relation": "reader", "object": "document:board_memo_q4.md"},
+  {"user": "group:exec_committee#member", "relation": "reader", "object": "document:escalation_playbook.md"},
+  {"user": "user:head_south", "relation": "reader", "object": "document:escalation_playbook.md"}
+]
